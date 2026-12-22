@@ -1,0 +1,128 @@
+:root {
+  --surface: rgba(15, 17, 21, 0.90);
+  --border: #2A2F3A;
+  --accent: #DC2626;
+  --text: #F8FAFC;
+  --muted: #94A3B8;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+
+.dock-root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
+  background: transparent;
+}
+
+.dock-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.dock-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dock-divider {
+  width: 1px;
+  height: 30px;
+  background: var(--border);
+  margin: 0 4px;
+}
+
+.dock-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid transparent;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.dock-btn:hover {
+  transform: translateY(-6px) scale(1.12);
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.dock-btn.accent {
+  color: var(--accent);
+  border-color: rgba(220, 38, 38, 0.35);
+}
+
+.dock-stats {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 6px;
+  min-width: 92px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.dock-stats span strong {
+  color: var(--text);
+}
+
+.dock-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 0 6px;
+  min-width: 74px;
+  line-height: 1.2;
+}
+
+.clock-time {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.clock-date {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.theme-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+}
